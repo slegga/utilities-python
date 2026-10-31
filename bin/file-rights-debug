@@ -1,2 +1,11 @@
-#!/bin/bash
-exec "$(dirname "$0")/../.venv/bin/file-rights-debug" "$@"
+#!/usr/bin/env python3
+"""file-rights-debug - analyse why a file is not readable by a user. Standalone, needs no .venv."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from utilities_perl.cli import cmd_file_rights_debug
+
+if __name__ == "__main__":
+    raise SystemExit(cmd_file_rights_debug())

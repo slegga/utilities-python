@@ -32,8 +32,10 @@ def test_b64d(capsysbinary):
 
 def test_unixtid_epoch(capsys):
     cli.cmd_unixtid(["0"])
-    out = capsys.readouterr().out.strip()
-    assert out == "1970-01-01 00:00:00"
+    out = capsys.readouterr().out.strip().splitlines()
+    assert len(out) == 2
+    assert out[0].startswith("local: 1970-01-01")
+    assert out[1] == "utc:   1970-01-01 00:00:00"
 
 
 def test_unixtid_now(capsys):

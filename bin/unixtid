@@ -1,2 +1,11 @@
-#!/bin/bash
-exec "$(dirname "$0")/../.venv/bin/unixtid" "$@"
+#!/usr/bin/env python3
+"""unixtid - print current epoch, or an epoch as local and UTC datetime. Standalone, needs no .venv."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from utilities_perl.cli import cmd_unixtid
+
+if __name__ == "__main__":
+    raise SystemExit(cmd_unixtid())

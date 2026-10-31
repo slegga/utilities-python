@@ -1,2 +1,11 @@
-#!/bin/bash
-exec "$(dirname "$0")/../.venv/bin/file-forwarder" "$@"
+#!/usr/bin/env python3
+"""file-forwarder - copy not-yet-copied files from source dirs to destinations. Standalone, needs no .venv."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from utilities_perl.cli import cmd_file_forwarder
+
+if __name__ == "__main__":
+    raise SystemExit(cmd_file_forwarder())

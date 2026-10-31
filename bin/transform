@@ -1,2 +1,11 @@
-#!/bin/bash
-exec "$(dirname "$0")/../.venv/bin/transform" "$@"
+#!/usr/bin/env python3
+"""transform - read from a source and write to a destination/format. Standalone, needs no .venv."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from utilities_perl.cli import cmd_transform
+
+if __name__ == "__main__":
+    raise SystemExit(cmd_transform())

@@ -1,2 +1,11 @@
-#!/bin/bash
-exec "$(dirname "$0")/../.venv/bin/alert" "$@"
+#!/usr/bin/env python3
+"""alert - pipe text into stdin to send a GroupMe message. Standalone, needs no .venv."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from utilities_perl.cli import cmd_alert
+
+if __name__ == "__main__":
+    raise SystemExit(cmd_alert())

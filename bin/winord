@@ -1,2 +1,11 @@
-#!/bin/bash
-exec "$(dirname "$0")/../.venv/bin/winord" "$@"
+#!/usr/bin/env python3
+"""winord - tile/arrange windows using wmctrl (Linux/X11 only). Standalone, needs no .venv."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from utilities_perl.cli import cmd_winord
+
+if __name__ == "__main__":
+    raise SystemExit(cmd_winord())

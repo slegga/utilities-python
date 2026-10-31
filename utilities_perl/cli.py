@@ -193,7 +193,7 @@ def cmd_file_rights_debug(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     result: list[dict] = []
-    links = [Path(args.file)]
+    links = [Path(args.file).absolute()]
     while links:
         tf = links.pop(0)
         first = True
@@ -211,7 +211,12 @@ def cmd_file_rights_debug(argv: list[str] | None = None) -> int:
                     # Rå målstreng: Path.readlink skiller ikke tomt mål fra ".".
                     link = os.readlink(tf)
                     if _should_follow_link(link, str(tf), first):
-                        links.append(Path(link))
+                        # ponytail: relativ lenke løses mot lenkens katalog,
+                        # ellers ville .parent-kjeden aldri nådd roten.
+                        target = Path(link)
+                        links.append(
+                            target if target.is_absolute() else tf.parent / target
+                        )
                         break
             first = False
             result.append(
@@ -225,7 +230,7 @@ def cmd_file_rights_debug(argv: list[str] | None = None) -> int:
                     "exists": int(bool(exists)),
                 }
             )
-            if str(tf) == "/":
+            if tf.parent == tf:
                 break
             tf = tf.parent
         print(
@@ -247,11 +252,13 @@ def cmd_file_rights_debug(argv: list[str] | None = None) -> int:
 
 
 def cmd_unixtid(argv: list[str] | None = None) -> int:
-    """unixtid - print current epoch, or convert an epoch to a datetime string."""
+    """unixtid - print current epoch, or an epoch as local and UTC datetime."""
     argv = sys.argv[1:] if argv is None else argv
     if argv:
-        dt = datetime.fromtimestamp(int(argv[0]), tz=timezone.utc)
-        print(dt.strftime("%Y-%m-%d %H:%M:%S"))
+        dt_utc = datetime.fromtimestamp(int(argv[0]), tz=timezone.utc)
+        dt_local = dt_utc.astimezone()
+        print("local: " + dt_local.strftime("%Y-%m-%d %H:%M:%S %z"))
+        print("utc:   " + dt_utc.strftime("%Y-%m-%d %H:%M:%S"))
     else:
         print(int(datetime.now(tz=timezone.utc).timestamp()))
     return 0

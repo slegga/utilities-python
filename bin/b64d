@@ -1,2 +1,11 @@
-#!/bin/bash
-exec "$(dirname "$0")/../.venv/bin/b64d" "$@"
+#!/usr/bin/env python3
+"""b64d - base64-decode the first argument. Standalone, needs no .venv."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from utilities_perl.cli import cmd_b64d
+
+if __name__ == "__main__":
+    raise SystemExit(cmd_b64d())
