@@ -23,7 +23,6 @@ import yaml
 from .alert import Alert
 from .email_to_hash import EmailToHash
 from .prettyprint import print_hashes
-from .transform import Transform
 
 
 def cmd_alert(argv: list[str] | None = None) -> int:
@@ -52,38 +51,6 @@ def cmd_alert(argv: list[str] | None = None) -> int:
         print(text)
         return 0
     Alert(dryrun=args.dryrun).groupme(text)
-    return 0
-
-
-def cmd_transform(argv: list[str] | None = None) -> int:
-    """transform - read from a source and write to a destination/format."""
-    parser = argparse.ArgumentParser(
-        prog="transform",
-        description="Read from source write to destination. Transform data to another format.",
-    )
-    parser.add_argument(
-        "--dryrun", action="store_true", help="Print to screen instead of doing changes"
-    )
-    parser.add_argument("--source_file", help="Give the source file")
-    parser.add_argument("--source_type", help="Give the source type")
-    parser.add_argument("--source_table", help="Give the source table")
-    parser.add_argument("--destination_file", help="Give the destination file")
-    parser.add_argument("--destination_type", help="Give the destination type")
-    args = parser.parse_args(argv)
-
-    source: dict = {}
-    if args.source_file:
-        source["file"] = args.source_file
-    if args.source_type:
-        source["type"] = args.source_type
-    if args.source_table:
-        source["table"] = args.source_table
-    destination: dict = {}
-    if args.destination_file:
-        destination["file"] = args.destination_file
-    if args.destination_type:
-        destination["type"] = args.destination_type
-    Transform().transform(source, destination)
     return 0
 
 

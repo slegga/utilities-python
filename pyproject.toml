@@ -22,7 +22,6 @@ dev = [
 
 [project.scripts]
 alert = "utilities_perl.cli:cmd_alert"
-transform = "utilities_perl.cli:cmd_transform"
 dump-email-hash = "utilities_perl.cli:cmd_dump_email_hash"
 file-forwarder = "utilities_perl.cli:cmd_file_forwarder"
 file-rights-debug = "utilities_perl.cli:cmd_file_rights_debug"

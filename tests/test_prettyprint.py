@@ -1,4 +1,27 @@
-from utilities_perl.prettyprint import data_to_json_pretty, set_array_item
+from utilities_perl.prettyprint import (
+    data_to_json_pretty,
+    print_arrays,
+    print_hashes,
+    set_array_item,
+)
+
+
+def test_print_arrays():
+    out = print_arrays([["col1", "col2"], ["2col1", "2col2"]])
+    assert out == "col1\tcol2\n2col1\t2col2\n"
+
+
+def test_print_hashes_header_and_alignment():
+    out = print_hashes([{"a": "1", "bb": "22"}, {"a": "333", "bb": "4"}])
+    lines = out.splitlines()
+    assert lines[0].split() == ["a", "bb"]
+    assert "333" in lines[2]
+
+
+def test_print_hashes_columns_first():
+    out = print_hashes([{"a": "1", "z": "2"}], {"columns": ["z"]})
+    header = out.splitlines()[0].split()
+    assert header[0] == "z"
 
 
 def test_set_array_item():

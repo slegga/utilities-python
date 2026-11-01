@@ -24,27 +24,19 @@ pytest
 | Perl module | Python module | Notes |
 | --- | --- | --- |
 | `SH::PrettyPrint` | `utilities_perl.prettyprint` | `print_arrays`, `print_hashes`, `data_to_json_pretty`, `set_array_item` |
-| `SH::CSVLastPass` | `utilities_perl.csv_lastpass` | `CSVLastPass.read` — handles quoted *and* unquoted multi-line fields |
 | `SH::Email::ToHash` | `utilities_perl.email_to_hash` | `EmailToHash` — MIME text to nested dict |
-| `SH::Ask` | `utilities_perl.ask` | `ask()` using stdin / `getpass` / `termios` |
 | `SH::Alert` | `utilities_perl.alert` | `Alert.groupme` via GroupMe bot API (`urllib`) |
 | `Model::GetCommonConfig` | `utilities_perl.config` | `GetCommonConfig` — Mojolicious/hypnotoad app config |
-| `SH::PassCode`, `SH::PassCode::File` | `utilities_perl.passcode` | `PassCode`, `PassCodeFile` — wrap the external `pass`/`pass code` tool |
-| `SH::Transform` | `utilities_perl.transform` | `Transform` + auto-selected importer/exporter plugins |
-| `SH::Transform::Plugin::Importer::*` | `utilities_perl.transform.importers` | `JSONImporter`, `CSVLastPassImporter`, `SQLiteTableImporter` |
-| `SH::Transform::Plugin::Exporter::*` | `utilities_perl.transform.exporters` | `YAMLExporter`, `PassCodeExporter` |
 
 ### Module/library swaps
 
 | Perl dependency | Python replacement |
 | --- | --- |
-| `Module::Pluggable` | explicit plugin lists in `transform/__init__.py` |
-| `Mojo::SQLite` | stdlib `sqlite3` |
 | `Mojo::JSON` / `JSON` | stdlib `json` |
 | `YAML::Syck` / `YAML::Tiny` | `PyYAML` |
 | `Mojo::UserAgent` | stdlib `urllib.request` |
 | `MIME::Base64` / `MIME::QuotedPrint` | stdlib `base64` / `quopri` |
-| `Term::ReadKey` | stdlib `termios` / `tty` / `getpass` |
+| `Term::ReadKey` | stdlib `getpass` |
 | `IPC::Run` / `IPC::Run3` | stdlib `subprocess` |
 
 ## CLI scripts (Perl `bin/*` -> console entry points)
@@ -52,7 +44,6 @@ pytest
 | Perl script | Console command | Description |
 | --- | --- | --- |
 | `bin/alert.pl` | `alert` | Pipe text on stdin to send a GroupMe message |
-| `bin/transform.pl` | `transform` | Read a source and write it to another format |
 | `bin/dump-email-hash.pl` | `dump-email-hash` | Dump the parsed structure of an email file |
 | `bin/file-forwarder.pl` | `file-forwarder` | Copy not-yet-copied files from source to destination dirs |
 | `bin/file-rights-debug.pl` | `file-rights-debug` | Analyse why a file is not readable for a user |
